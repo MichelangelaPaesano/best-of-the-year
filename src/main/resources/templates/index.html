@@ -1,11 +1,15 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <header>
     <head>
+        <div th:replace="fragments :: head"></div>
         <title>Home Page</title>
     </head>
 </header>
 
 <body>
+    <header>
+        <div th:replace="fragments :: navbar"></div>
+    </header>
     <h1>Best of the year by <span th:text = "${nome}">Nome Placeholder</span></h1>
 </body>
 
