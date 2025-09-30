@@ -1,11 +1,23 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <header>
     <head>
+        <div th:replace="fragments :: head"></div>
         <title>Best Songs</title>
     </head>
 </header>
 
 <body>
+    <div th:replace="fragments :: navbar"></div>
     <h1>Best Songs</h1>
-    <p th:text="${songsTitles}"></p>
+    <li th:each="s : ${songs}">
+        <span th:text="${s.titolo}"></span>
+    </li>
+
+    <li th:each="s : ${songs}">
+        <a th:href="@{/songs/{songsid}(songsid=${s.id})}">
+            <span th:text="s.title"></span>
+        </a>
+    </li>
+
+
 </body>

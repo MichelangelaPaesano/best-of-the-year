@@ -1,13 +1,21 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <header>
     <head>
+        <div th:replace="Fragments :: head"></div>
         <title>Best Movies</title>
     </head>
 </header>
 
 <body>
+    <div th:replace="Fragments :: navbar"></div>
     <h1>Best movies</h1>
-    <p th:text="${moviesTitles}"></p>
+    <li th:each="m : ${movies}" th:text="${m.titolo}"></li>
+
+    <li th:each="m: ${movies}">
+        <a th:href="@{/movies/{moviesid}(moviesid=${m.id})}">
+            <span th:text="${m.title}"></span>
+        </a>
+    </li>
 
     
 </body>

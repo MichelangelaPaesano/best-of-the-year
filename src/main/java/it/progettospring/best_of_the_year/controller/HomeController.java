@@ -34,16 +34,7 @@ public class HomeController {
     @GetMapping("/movies")
     public String moviesPage (Model model) {
         List<Movie> film = getBestMovies();
-
-        String titoliFilm = "";
-        for (int i = 0; i < film.size(); i++) {
-            titoliFilm += film.get(i).getTitolo();
-            if (i < film.size() - 1) { 
-                titoliFilm += ",";
-
-            }
-        }
-        model.addAttribute("moviesTitles", titoliFilm);
+        model.addAttribute("movies", film);
         return "movies";
     }
 
@@ -60,16 +51,7 @@ public class HomeController {
     @GetMapping("/songs")
     public String songsPage(Model model) {
         List<Song> canzone = getBestSongs();
-
-        String titoliCanzoni = "";
-        for (int i = 0; i < canzone.size(); i++) {
-            titoliCanzoni += canzone.get(i).getTitolo();
-            if (i < canzone.size() - 1) {
-                titoliCanzoni += ",";
-
-            }
-        }
-        model.addAttribute("songsTitles", titoliCanzoni);
+        model.addAttribute("songs", canzone);
         return "songs";
     }
 
