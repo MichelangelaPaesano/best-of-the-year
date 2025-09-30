@@ -15,9 +15,13 @@
 
     <li th:each="s : ${songs}">
         <a th:href="@{/songs/{songsid}(songsid=${s.id})}">
-            <span th:text="s.title"></span>
+            <span th:text="${s.titolo}"></span>
         </a>
     </li>
+
+    <p>Vai alla HomePage
+        <a th:href="@{/}">HomePage</a>
+    </p>
 
 
 </body>

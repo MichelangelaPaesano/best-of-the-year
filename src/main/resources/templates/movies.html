@@ -9,13 +9,19 @@
 <body>
     <div th:replace="Fragments :: navbar"></div>
     <h1>Best movies</h1>
-    <li th:each="m : ${movies}" th:text="${m.titolo}"></li>
+    <li th:each="m : ${movies}">
+        <span th:text="${m.titolo}"></span>
+    </li>
 
-    <li th:each="m: ${movies}">
+    <li th:each="m : ${movies}">
         <a th:href="@{/movies/{moviesid}(moviesid=${m.id})}">
-            <span th:text="${m.title}"></span>
+            <span th:text="${m.titolo}"></span>
         </a>
     </li>
+
+    <p>Vai alla HomePage
+        <a th:href="@{/}">HomePage</a>
+    </p>
 
     
 </body>

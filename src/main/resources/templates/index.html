@@ -11,6 +11,14 @@
         <div th:replace="fragments :: navbar"></div>
     </header>
     <h1>Best of the year by <span th:text = "${nome}">Nome Placeholder</span></h1>
+
+    <p>Link diretto ai film: 
+        <a th:href="@{/movies}">Film</a>
+    </p>
+
+    <p>Link diretto alle canzoni:
+        <a th:href="@{/songs}">Canzoni</a>
+    </p>
 </body>
 
 
